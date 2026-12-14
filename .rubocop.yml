@@ -24,11 +24,11 @@ AllCops:
     - Gemfile
     - qtifw.gemspec
   Exclude:
-    - '.bundle/**/*'
-    - 'vendor/**/*'
-    - 'node_modules/**/*'
-    - 'CHANGELOG.md'
-    - 'README.md'
+    - ".bundle/**/*"
+    - "vendor/**/*"
+    - "node_modules/**/*"
+    - "CHANGELOG.md"
+    - "README.md"
 
 Naming/FileName:
   Exclude:

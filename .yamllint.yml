@@ -52,4 +52,4 @@ rules:
   trailing-spaces: enable
 
   truthy:
-    allowed-values: ['true', 'false']
+    allowed-values: ["true", "false"]
