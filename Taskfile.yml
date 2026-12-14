@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: EUPL-1.2
 # SPDX-FileCopyrightText: 2026-present Jürgen Mülbert <juergen.muelbert@gmail.com>
 
-version: '3'
+version: "3"
 
 # ====================================================================
 # CONFIGURATION
@@ -15,7 +15,6 @@ vars:
   DOMAIN: jm-homebrew-qt-installer
   BASE_URL: https://jmuelbert.github.io/{{ .DOMAIN }}/
   SRC_DIR: scripts
-  DOCS_DIR: docs-site
 
 tasks:
   # ====================================================================
@@ -42,15 +41,15 @@ tasks:
   # 1. SETUP & ENVIRONMENT
   # ====================================================================
   setup:
-    desc: 'Complete project setup: uv (Python), pnpm (Node), Lefthook & REUSE'
+    desc: "Complete project setup: uv (Python), pnpm (Node), Lefthook & REUSE"
     cmds:
       - task: _log
         vars: { MSG: Initializing development environment..., TYPE: info }
       # - go mod download
       - pnpm self-update
       - pnpm install
-      - pnpm dlx lefthook install
-      - pnpm run docs:vale:sync
+      - pnpm exec lefthook install
+      - vale sync
       - task: _log
         vars:
           {
@@ -61,57 +60,63 @@ tasks:
   maintenance:update-all:
     desc: Updates all dependencies (pnpm, uv, lefthook) and licenses
     cmds:
-      - pnpm self-update
       - pnpm update --latest
+      - pnpm run docs:update
       - task: lint
       - task: _log
-        vars: { MSG: Project dependencies and compliance updated., TYPE: success }
+        vars:
+          { MSG: Project dependencies and compliance updated., TYPE: success }
 
   clean:
     desc: Clean all transient files and caches
     cmds:
       - task: _log
-        vars: { MSG: '🧹 Cleaning caches, builds, and translation files...', TYPE: info }
-      - rm -rf dist build site .cache .venv uv.lock .tmp/ node_modules/
+        vars:
+          {
+            MSG: "🧹 Cleaning caches, builds, and translation files...",
+            TYPE: info,
+          }
+      - pnpm run docs:clean
       - task: _log
         vars: { MSG: 🧹 All cleaned, TYPE: success }
 
-  # ====================================================================
-  # 2. QUALITY CONTROL (LINT & FORMAT)
-  # ====================================================================
+  clean-all:
+    desc: Clean generated files and project caches
+    cmds:
+      - rm -rf dist build site .cache .venv uv.lock .tmp/ node_modules/
+      - rm -rf .cache .tmp megalinter-reports
+      - task: clean
+      - task: _log
+        vars: { MSG: Generated files and caches cleaned., TYPE: success }
+
+  # ============================================================
+  # Linting and formatting
+  # ============================================================
   lint:
     desc: Run all linting
     cmds:
       - task: _log
         vars: { MSG: 🧪 Linting all..., TYPE: info }
       - task: lint:ruby
-      - task: lint:standards
-      - task: lint:yaml
-      - task: lint:toml
+      - pnpm run lint
+      - task: lint:github-actions
       - task: lint:docs
       - task: lint:commit
       - task: _log
         vars: { MSG: ✅ All linting complete., TYPE: success }
 
-  lint:standards:
-    internal: true
+  lint:github-actions:
+    desc: Lint GitHub Actions workflow files
     cmds:
-      - task: _log
-        vars: { MSG: 🧪 Checking REUSE compliance & GitHub Actions..., TYPE: info }
       - go run github.com/rhysd/actionlint/cmd/actionlint@latest .github/workflows/*.yml
-      - pnpm run lint
-      - task: _log
-        vars: { MSG: ✅ linting standards complete., TYPE: success }
 
-  lint:yaml:
-    desc: Runs yamllint to check all YAML files.
+  lint:docs:
+    desc: Check spelling, style, and links across documentation
     cmds:
-      - task: _log
-        vars: { MSG: 🧪 Running yaml linting..., TYPE: info }
-      - pnpm run lint:yaml
-      # - uv run yamllint -c .yamllint.yml .
-      - task: _log
-        vars: { MSG: ✅ yaml linting complete., TYPE: success }
+      - pnpm run docs:cspell
+      - vale README.md .github/CONTRIBUTING.md .github/CODE_OF_CONDUCT.md
+      - vale docs
+      - task: check:links
 
   lint:commit:
     desc: Validate the last commit message for SemVer compliance
@@ -122,20 +127,10 @@ tasks:
       - task: _log
         vars: { MSG: ✅ commit linting complete., TYPE: success }
 
-  check:links:
-    desc: Validate markdown links via pnpm script
+  lint:yaml:
+    desc: Run the configured YAML lint check
     cmds:
-      - task: _log
-        vars: { MSG: 🧪 Running check links..., TYPE: info }
-      - |
-        if ! command -v lychee &> /dev/null; then
-          echo "⚠️ lychee not found. Installing via cargo..."
-          cargo install lychee
-          lychee .  # Führe lychee nach der Installation aus
-        else
-          echo "✅ lychee is installed. Running link check..."
-          lychee .
-        fi
+      - pnpm run lint:yaml
 
   lint:toml:
     desc: Validate toml-files via taplo
@@ -146,22 +141,10 @@ tasks:
       - task: _log
         vars: { MSG: ✅ toml linting complete., TYPE: success }
 
-  lint:docs:
-    desc: Lint general repository documentation (README, CONTRIBUTING, etc.)
+  lint-code:
+    desc: Lint code with Biome
     cmds:
-      - task: _log
-        vars: { MSG: ✍️ Checking general documentation, TYPE: info }
-      - task: _log
-        vars: { MSG: 🔍 Checking repository links..., TYPE: info }
-      - task check:links
-      - task: _log
-        vars: { MSG: ✍️ Checking the spelling, TYPE: info }
-      - pnpm run docs:cspell
-      - task: _log
-        vars: { MSG: ✍️ Checking general documentation with Vale..., TYPE: info }
-      - pnpm run docs:vale
-      - task: _log
-        vars: { MSG: ✅ linting docs complete., TYPE: success }
+      - pnpm run lint:biome
 
   lint:ruby:
     desc: Format toml-files via taplo
@@ -169,15 +152,6 @@ tasks:
       - task: _log
         vars: { MSG: 🎨 Running toml-formatter..., TYPE: info }
       - rubocop
-      - task: _log
-        vars: { MSG: ✅ toml formatting complete., TYPE: success }
-
-  format:toml:
-    desc: Format toml-files via taplo
-    cmds:
-      - task: _log
-        vars: { MSG: 🎨 Running toml-formatter..., TYPE: info }
-      - pnpm format:toml
       - task: _log
         vars: { MSG: ✅ toml formatting complete., TYPE: success }
 
@@ -190,44 +164,60 @@ tasks:
       - task: _log
         vars: { MSG: ✅ formatting complete., TYPE: success }
 
+  format:toml:
+    desc: Format toml-files via taplo
+    cmds:
+      - task: _log
+        vars: { MSG: 🎨 Running toml-formatter..., TYPE: info }
+      - pnpm format:toml
+      - task: _log
+        vars: { MSG: ✅ toml formatting complete., TYPE: success }
+
+  format-code:
+    desc: Format code with Biome
+    cmds:
+      - pnpm run format:biome
+
   # ====================================================================
   # 3. DOCUMENTATION & LINKS
   # ====================================================================
-  docs:lint:
+  docs:check:
     desc: Full checking for documentation with spell-check, vale-check and link check.
     cmds:
       - task: _log
         vars: { MSG: 📚 Checking documentation integrity..., TYPE: info }
-      - pnpm run docs:full-check
-      - pnpm run docs:write-translations
-      - pnpm run docs:build
+      - pnpm run docs:lint
+      - vale docs
+      - task: check:links
       - task: _log
         vars: { MSG: ✅ docs linting complete., TYPE: success }
+
+  docs:build:
+    desc: Build production documentation
+    deps: [docs:check]
+    cmds:
+      - task: _log
+        vars: { MSG: 📘 Building documentation..., TYPE: info }
+      - pnpm run docs:build
 
   docs:dev:
     desc: Preview documentation locally
     cmds:
       - task: _log
         vars: { MSG: 🌐 Serving documentation..., TYPE: info }
-      - pnpm run docs:start
+      - pnpm run docs:dev
       - task: _log
         vars: { MSG: ✅ docs serving complete., TYPE: success }
 
-  docs:build:
-    desc: Build production documentation
-    deps: [docs:lint]
+  check:links:
+    desc: Check links in the repository
     cmds:
-      - task: _log
-        vars: { MSG: 📘 Building documentation..., TYPE: info }
-      - pnpm run docs:write-translations
-      - pnpm run docs:build
-
-  fix:reuse:
-    desc: Add license headers to source files
-    cmds:
-      # yamllint disable-line rule:line-length
-      # - uv run reuse annotate --license EUPL-1.2 --copyright "Jürgen Mülbert <juergen.muelbert@gmail.com>" {{.SRC_DIR}}/**/*
-      # yamllint enable
+      - |
+        if ! command -v lychee >/dev/null 2>&1; then
+          echo "lychee is not installed. Install it with: cargo install lychee"
+          exit 1
+        fi
+        lychee .
 
   # ====================================================================
   # 4. HEAVY LINTING (Docker)
@@ -250,3 +240,33 @@ tasks:
           oxsecurity/megalinter:latest
       - task: _log
         vars: { MSG: ✅ MegaLinter scan complete., TYPE: success }
+
+  # ============================================================
+  # Other project tasks
+  # ============================================================
+  build:
+    desc: Build the project
+    cmds:
+      - task: _log
+        vars: { MSG: No general build command is configured., TYPE: warn }
+
+  test:
+    desc: Run tests
+    cmds:
+      - task: _log
+        vars: { MSG: No test command is configured., TYPE: warn }
+
+  fix:reuse:
+    desc: Add license headers to source files
+    cmds:
+      - echo "REUSE annotation is not configured yet."
+
+  install-project:
+    desc: Install project dependencies
+    cmds:
+      - pnpm install
+
+  dev:
+    desc: Start development mode
+    cmds:
+      - pnpm run docs:dev
