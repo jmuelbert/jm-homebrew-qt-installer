@@ -1,5 +1,6 @@
 # jm-homebrew-qt-installer
 
+<!-- rumdl-disable MD033 -->
 <div align="center">
 
 [![Security Scorecard][scorecard-badge]][scorecard-link] &nbsp;
@@ -10,11 +11,9 @@
 
 &nbsp; &nbsp; │ &nbsp; &nbsp;
 
-[![Pipeline][pipeline-badge]][pipeline-link] &nbsp;
+[![quality-gate][quality-gate-]][quality-gate-link] &nbsp;
 [![Governance][governance-badge]][governance-link] &nbsp;
 [![Documentation Deployment][docs-deploy-badge]][docs-deploy-link] &nbsp;
-
-[![MegaLinter][MegaLinter-badge]][MegaLinter-link]
 
 &nbsp; &nbsp; │ &nbsp; &nbsp;‰
 
@@ -24,17 +23,20 @@
 [![Docs][documentation-badge]][documentation-link]
 
 </div>
-
+<!-- rumdl-enable MD033 -->
 ---
 
-Homebrew formula and helper tools to install and test the Qt Installer Framework (qtifw); CI-ready, versioned, and
-packaged for reproducible installer builds.
+Homebrew formula and helper tools to install and test the Qt Installer Framework
+(qtifw); CI-ready, versioned, and packaged for reproducible installer builds.
 
 ## Overview
 
-The Qt Installer Framework is a set of tools and utilities to create installers for the platforms that Qt supports.
-This project provides a Homebrew formula along with helper tools that simplify the installation and testing of qtifw on
-macOS. It's designed with CI/CD pipelines in mind, ensuring versioned and reproducible builds for your installer projects.
+The Qt Installer Framework is a set of tools and utilities to create installers
+for the platforms that Qt supports.
+This project provides a Homebrew formula along with helper tools that simplify
+the installation and testing of qtifw on macOS. It's designed with CI/CD
+pipelines in mind, ensuring versioned and reproducible builds for your
+installer projects.
 
 ## Installation
 
@@ -82,7 +84,8 @@ repogen --help
 
 ```
 
-For detailed documentation on the Qt Installer Framework, visit the [official Qt documentation](https://doc.qt.io/qtinstallerframework/).
+For detailed documentation on the Qt Installer Framework, visit the
+[official Qt documentation](https://doc.qt.io/qtinstallerframework/).
 
 ## Uninstallation
 
@@ -131,7 +134,8 @@ brew doctor
 This project follows a dual-licensing strategy:
 
 - **Code & Workflows:** Licensed under the [European Public License 1.2][eupl-link].
-- **Documentation:** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)][cc-link].
+- **Documentation:** Licensed under
+  [Creative Commons Attribution 4.0 International (CC BY 4.0)][cc-link].
 - **Compliance:** [REUSE compliant][license-link]
 
 <!-- Project -->
@@ -146,12 +150,12 @@ This project follows a dual-licensing strategy:
 
 <!-- Workflows -->
 
-[pipeline-badge]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/shared-megalinter.yml/badge.svg
-[pipeline-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/shared-megalinter.yml
-[governance-badge]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/shared-governance.yml/badge.svg
-[governance-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/shared-governance.yml
-[docs-deploy-badge]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/docs-deployment.yml/badge.svg
-[docs-deploy-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/docs-deployment.yml
+[quality-gate-]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/quality-gate.yml/badge.svg
+[quality-gate-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/quality-gate.yml
+[governance-badge]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/governance.yml/badge.svg
+[governance-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/governance.yml
+[docs-deploy-badge]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/docs.yml/badge.svg
+[docs-deploy-link]: https://github.com/jmuelbert/jm-homebrew-qt-installer/actions/workflows/docs.yml
 [REUSE_badge]: https://api.reuse.software/badge/github.com/jmuelbert/jm-homebrew-qt-installer
 [REUSE_link]: https://api.reuse.software/info/github.com/jmuelbert/jm-homebrew-qt-installer
 
@@ -164,7 +168,5 @@ This project follows a dual-licensing strategy:
 
 [scorecard-badge]: https://img.shields.io/ossf-scorecard/github.com/jmuelbert/jm-homebrew-qt-installer?label=openssf+scorecard&style=flat
 [scorecard-link]: https://securityscorecards.dev/viewer/?uri=github.com/jmuelbert/jm-homebrew-qt-installer
-[OpenSSF_badge]: https://www.bestpractices.dev/projects/15157/badge
-[OpenSSF_link]: https://www.bestpractices.dev/en/projects/15157/passing
-[MegaLinter-badge]: https://img.shields.io/badge/Linter-MegaLinter-blueviolet
-[MegaLinter-link]: https://megalinter.io
+[OpenSSF_badge]: https://www.bestpractices.dev/projects/15207/badge
+[OpenSSF_link]: https://www.bestpractices.dev/en/projects/15207/passing
