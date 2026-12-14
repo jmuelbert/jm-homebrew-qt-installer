@@ -5,9 +5,7 @@
 packages:
   - docs
 allowBuilds:
-  '@vvago/vale': true
   core-js: true
   core-js-pure: true
-  esbuild: false # set this to true or false
   lefthook: true
   sharp: false
