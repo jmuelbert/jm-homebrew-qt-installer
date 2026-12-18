@@ -1,7 +1,8 @@
+---
 name: Accessibility issue
 description: Report an accessibility barrier in jm-homebrew-qt-installer.
 title: "[a11y]: <short description of the issue>"
-labels: ["accessibility"]
+labels: [accessibility]
 
 body:
   - type: markdown
@@ -88,7 +89,7 @@ body:
     id: operating-system
     attributes:
       label: Operating system and version
-      placeholder: "macOS 15, Ubuntu 24.04, Windows 11"
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11
     validations:
       required: false
 
@@ -96,7 +97,7 @@ body:
     id: terminal
     attributes:
       label: Terminal or shell (if relevant)
-      placeholder: "Terminal.app, iTerm2, bash, zsh"
+      placeholder: Terminal.app, iTerm2, bash, zsh
     validations:
       required: false
 
@@ -105,7 +106,7 @@ body:
     attributes:
       label: Assistive technology and version (if relevant)
       description: Share the tools you used, if relevant. You do not need to provide this information.
-      placeholder: "VoiceOver on macOS, NVDA on Windows"
+      placeholder: VoiceOver on macOS, NVDA on Windows
     validations:
       required: false
 
