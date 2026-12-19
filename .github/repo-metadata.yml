@@ -1,12 +1,16 @@
 ---
-# .github/repo-metadata.yml
-# Konfiguration für Repository-Metadaten
-# Version: 0.1.0-alpha
+# SPDX-License-Identifier: EUPL-1.2
+# SPDX-FileCopyrightText: 2026-present Jürgen Mülbert <juergen.muelbert@gmail.com>
 
-settings:
-  assign_milestone: true
+# --- REPOSITORY METADATA ---
+#  This file contains configuration for repository metadata and versioning.
 
-milestones:
-  # Ziel-Meilenstein für alle neuen PRs
-  next_release: 0.2.0
-  is-prerelease: true
+#  The target version for the next release (without 'v')
+target_version: 0.3.0
+
+# Controls whether the release is marked as a pre-release
+is_prerelease: false
+
+# Optional: Additional information for automation
+project_name: JM Homebrew QT-Installer
+description: Homebrew formula and helper tools to install and test the Qt Installer Framework (qtifw)

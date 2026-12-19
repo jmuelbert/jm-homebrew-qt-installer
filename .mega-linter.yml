@@ -1,0 +1,9 @@
+---
+EXTENDS:
+  - https://raw.githubusercontent.com/jmuelbert/jm-github-standards/main/.github/config/.mega-linter.yml
+
+CONFIG_PROPERTIES_TO_APPEND:
+  - ENABLE_LINTERS
+
+ENABLE_LINTERS:
+  - RUBY_RUBOCOP

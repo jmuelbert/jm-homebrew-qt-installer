@@ -4,10 +4,10 @@ source "https://rubygems.org"
 
 # gemspec
 
-ruby ">=2.6.10"
+ruby ">=4.0.0"
 
 group :test do
-  gem "activesupport", "< 9" # 7 requires Ruby 2.7
+  gem "activesupport"
   gem "rspec"
   gem "simplecov"
 end
