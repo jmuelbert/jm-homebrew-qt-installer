@@ -31,7 +31,7 @@ pre-commit:
     # 5. Documentation
     lint-docs:
       glob: "*.{md,markdown,mdx,adoc,asciidoc}"
-      run: pnpm lint:markdown
+      run: pnpm dlx rumdl check {staged_files}
 
     # 6. Compliance with the REUSE guidelines
     # lint-licenses:
