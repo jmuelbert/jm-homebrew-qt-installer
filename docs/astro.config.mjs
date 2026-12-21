@@ -1,5 +1,3 @@
-import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
@@ -7,11 +5,6 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
 	site: "https://jmuelbert.github.io/jm-homebrew-qt-installer",
 	base: "jm-homebrew-qt-installer",
-	markdown: {
-		processor: unified({
-			rehypePlugins: [rehypeHeadingIds],
-		}),
-	},
 	integrations: [
 		starlight({
 			title: "jm-homebrew-qt-installer",
@@ -28,6 +21,10 @@ export default defineConfig({
 						{ label: "Introduction", link: "/" },
 						{ label: "Getting Started", link: "/getting-started/" },
 					],
+				},
+				{
+					label: "Community",
+					items: [{ autogenerate: { directory: "community" } }],
 				},
 			],
 			defaultLocale: "root",
@@ -50,6 +47,5 @@ export default defineConfig({
 			},
 		}),
 		sitemap(),
-		mdx(),
 	],
 });
